@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bộ Sinh Prompt Soạn Giáo Án</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .copy-animation { animation: copySuccess 0.3s ease-in-out; }
+        @keyframes copySuccess {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-2">📚 Bộ Sinh Prompt Soạn Giáo Án</h1>
+            <p class="text-xl opacity-90">Công cụ tạo prompt chuyên nghiệp cho giáo viên</p>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Version Selector -->
+        <div class="mb-8">
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-800">Chọn phiên bản prompt</h2>
+                <div class="flex flex-wrap gap-4">
+                    <button id="detailedBtn" class="px-6 py-3 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors active">
+                        📘 Phiên bản Chi tiết
+                    </button>
+                    <button id="miniBtn" class="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-medium hover:bg-gray-300 transition-colors">
+                        ⚡ Phiên bản Mini
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Input Form -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <h3 class="text-xl font-semibold mb-6 text-gray-800">Thông tin bài dạy</h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Môn học</label>
+                        <input type="text" id="monhoc" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ví dụ: Toán, Văn, Anh...">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Số năm kinh nghiệm</label>
+                        <input type="number" id="nam" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ví dụ: 5, 10, 15...">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Bậc học</label>
+                        <select id="bac" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            <option value="">Chọn bậc học</option>
+                            <option value="tiểu học">Tiểu học</option>
+                            <option value="trung học cơ sở">Trung học cơ sở</option>
+                            <option value="trung học phổ thông">Trung học phổ thông</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Lớp</label>
+                        <input type="text" id="lop" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ví dụ: 6, 7, 8...">
+                    </div>
+
+                    <div id="detailedFields">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Định hướng</label>
+                            <input type="text" id="dinhhuong" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ví dụ: Phát triển năng lực...">
+                        </div>
+                    </div>
+
+                    <div id="miniFields" style="display: none;">
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Tên bài</label>
+                            <input type="text" id="tenbai" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ví dụ: Bài 1: Phép cộng...">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Bộ sách</label>
+                        <input type="text" id="bosach" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ví dụ: Cánh Diều, Kết nối tri thức...">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Số tiết</label>
+                        <input type="number" id="sotiet" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ví dụ: 1, 2, 3...">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tiết theo PPCT</label>
+                        <input type="number" id="tietppct" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ví dụ: 15, 20, 25...">
+                    </div>
+
+                    <button id="generateBtn" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-6 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all transform hover:scale-105">
+                        🚀 Tạo Prompt
+                    </button>
+                </div>
+            </div>
+
+            <!-- Output -->
+            <div class="bg-white rounded-xl card-shadow p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800">Prompt được tạo</h3>
+                    <button id="copyBtn" class="px-4 py-2 bg-green-600 text-white rounded-lg font-medium hover:bg-green-700 transition-colors flex items-center gap-2">
+                        📋 Sao chép
+                    </button>
+                </div>
+                
+                <div id="output" class="bg-gray-50 rounded-lg p-4 min-h-96 border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-500">
+                    Điền thông tin và nhấn "Tạo Prompt" để bắt đầu
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="mt-8 bg-white rounded-xl card-shadow p-6">
+            <h3 class="text-xl font-semibold mb-4 text-gray-800">📌 Hướng dẫn sử dụng</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h4 class="font-semibold text-blue-600 mb-2">📘 Phiên bản Chi tiết</h4>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Dùng khi soạn trọn bộ giáo án chính thức</li>
+                        <li>• Bao gồm đầy đủ các thành phần theo chuẩn</li>
+                        <li>• Tuân thủ công văn 5512/BGDĐT</li>
+                        <li>• Định dạng chuẩn Times New Roman</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-purple-600 mb-2">⚡ Phiên bản Mini</h4>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Dùng nhanh cho từng bài lẻ</li>
+                        <li>• Tiết kiệm thời gian soạn thảo</li>
+                        <li>• Vẫn đảm bảo đúng chuẩn KHGD</li>
+                        <li>• Phù hợp cho giáo án hàng ngày</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const detailedBtn = document.getElementById('detailedBtn');
+        const miniBtn = document.getElementById('miniBtn');
+        const detailedFields = document.getElementById('detailedFields');
+        const miniFields = document.getElementById('miniFields');
+        const generateBtn = document.getElementById('generateBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const output = document.getElementById('output');
+
+        let currentVersion = 'detailed';
+
+        // Version switching
+        detailedBtn.addEventListener('click', () => {
+            currentVersion = 'detailed';
+            detailedBtn.classList.add('bg-blue-600', 'text-white', 'active');
+            detailedBtn.classList.remove('bg-gray-200', 'text-gray-700');
+            miniBtn.classList.add('bg-gray-200', 'text-gray-700');
+            miniBtn.classList.remove('bg-blue-600', 'text-white', 'active');
+            detailedFields.style.display = 'block';
+            miniFields.style.display = 'none';
+        });
+
+        miniBtn.addEventListener('click', () => {
+            currentVersion = 'mini';
+            miniBtn.classList.add('bg-blue-600', 'text-white', 'active');
+            miniBtn.classList.remove('bg-gray-200', 'text-gray-700');
+            detailedBtn.classList.add('bg-gray-200', 'text-gray-700');
+            detailedBtn.classList.remove('bg-blue-600', 'text-white', 'active');
+            detailedFields.style.display = 'none';
+            miniFields.style.display = 'block';
+        });
+
+        // Generate prompt
+        generateBtn.addEventListener('click', () => {
+            const monhoc = document.getElementById('monhoc').value;
+            const nam = document.getElementById('nam').value;
+            const bac = document.getElementById('bac').value;
+            const lop = document.getElementById('lop').value;
+            const bosach = document.getElementById('bosach').value;
+            const sotiet = document.getElementById('sotiet').value;
+            const tietppct = document.getElementById('tietppct').value;
+
+            if (!monhoc || !nam || !bac || !lop || !bosach || !sotiet || !tietppct) {
+                alert('Vui lòng điền đầy đủ thông tin!');
+                return;
+            }
+
+            let prompt = '';
+
+            if (currentVersion === 'detailed') {
+                const dinhhuong = document.getElementById('dinhhuong').value;
+                if (!dinhhuong) {
+                    alert('Vui lòng điền định hướng!');
+                    return;
+                }
+
+                prompt = `Bạn là một giáo viên ${monhoc} hơn ${nam} năm kinh nghiệm, đang giảng dạy ở bậc ${bac}. Hãy soạn **toàn bộ kế hoạch bài dạy môn ${monhoc} lớp ${lop} – Định hướng ${dinhhuong}** theo đúng **Kế hoạch Giáo dục năm học 2025–2026** được cung cấp dưới đây, đồng thời bám sát nội dung **Sách giáo khoa ${monhoc} ${lop} – Bộ sách ${bosach}**.
+
+- Thời lượng: ${sotiet} tiết, Tiết theo PPCT: ${tietppct}
+- Font: Times New Roman, cỡ chữ 14, giãn dòng 1.0
+- Lề trên: 2 cm, lề dưới: 2 cm, lề trái: 3 cm, lề phải: 2 cm
+- Bảng trong hoạt động: 2 cột (GV–HS / Sản phẩm), không nền màu
+
+**Cấu trúc cần có:**
+1. Mục tiêu: Kiến thức – Năng lực – Phẩm chất
+2. Thiết bị dạy học & học liệu
+3. Tiến trình (4 hoạt động): Khởi động – Hình thành kiến thức – Luyện tập – Vận dụng
+4. Phiếu học tập (văn bản thường, có câu hỏi/sơ đồ)
+5. 5 câu trắc nghiệm (MCQ hoặc Đ/S, kèm đáp án).
+
+**Lưu ý:** Trình bày liền mạch, không ngắt quãng, bám sát KHGD & SGK, tuân thủ công văn 5512/BGDĐT.`;
+            } else {
+                const tenbai = document.getElementById('tenbai').value;
+                if (!tenbai) {
+                    alert('Vui lòng điền tên bài!');
+                    return;
+                }
+
+                prompt = `Bạn là giáo viên ${monhoc} với ${nam} năm kinh nghiệm, dạy lớp ${lop}. Hãy soạn **kế hoạch bài dạy ${tenbai}** theo KHGD 2025–2026 và SGK ${bosach}.
+
+- Thời lượng: ${sotiet} tiết, Tiết theo PPCT: ${tietppct}
+- Format: font Times New Roman, cỡ 14, giãn dòng 1.0, bảng 2 cột (GV–HS / Sản phẩm).
+
+**Cấu trúc cần có:**
+1. Mục tiêu
+2. Thiết bị dạy học & học liệu
+3. Tiến trình (4 hoạt động)
+4. Phiếu học tập
+5. 5 câu trắc nghiệm + đáp án
+
+🎯 Lưu ý: Trình bày liền mạch, không ngắt đoạn, bám sát KHGD & SGK, tuân thủ công văn 5512/BGDĐT.`;
+            }
+
+            output.innerHTML = `<pre class="whitespace-pre-wrap text-sm text-gray-800 leading-relaxed">${prompt}</pre>`;
+        });
+
+        // Copy to clipboard
+        copyBtn.addEventListener('click', async () => {
+            const text = output.textContent;
+            if (!text || text.includes('Điền thông tin')) {
+                alert('Chưa có prompt để sao chép!');
+                return;
+            }
+
+            try {
+                await navigator.clipboard.writeText(text);
+                copyBtn.innerHTML = '✅ Đã sao chép';
+                copyBtn.classList.add('copy-animation');
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = '📋 Sao chép';
+                    copyBtn.classList.remove('copy-animation');
+                }, 2000);
+            } catch (err) {
+                alert('Không thể sao chép. Vui lòng chọn và copy thủ công.');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'979342a185375fd9',t:'MTc1Njg4MTY3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
